@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --surface: #f6f4ef;
+  --pitch: #1f6b4a;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse 80% 50% at 10% -10%, #dceee6 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 100% 0%, #e8e2d4 0%, transparent 50%),
+    var(--surface);
+}

@@ -1,0 +1,23 @@
+# Render.com free-tier blueprint for TTV FastAPI (§6 Zero-Cost Deployment)
+services:
+  - type: web
+    name: ttv-api
+    runtime: python
+    plan: free
+    rootDir: apps/api
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: APIFOOTBALL_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: NEWS_RSS_FEEDS
+        sync: false
